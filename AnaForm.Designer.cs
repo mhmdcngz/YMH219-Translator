@@ -112,6 +112,7 @@
             btnCevir.TabIndex = 7;
             btnCevir.Text = "Çevir";
             btnCevir.UseVisualStyleBackColor = true;
+            btnCevir.Click += btnCevir_Click;
             // 
             // lblDurum
             // 

@@ -65,6 +65,7 @@
             btnDegistir.TabIndex = 2;
             btnDegistir.Text = "⇄";
             btnDegistir.UseVisualStyleBackColor = true;
+            btnDegistir.Click += btnDegistir_Click;
             // 
             // lblHedef
             // 

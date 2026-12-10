@@ -1,4 +1,6 @@
-﻿namespace YMH219_Translator
+﻿using System.Text.Json;
+
+namespace YMH219_Translator
 {
     public class CeviriServisi
     {
@@ -8,7 +10,10 @@
         {
             string adres = $"{ApiAdresi}?q={Uri.EscapeDataString(metin)}&langpair={kaynakDil.Kod}%7C{hedefDil.Kod}";
             string json = await _httpClient.GetStringAsync(adres);
-            return json;
+
+            CeviriYaniti? yanit = JsonSerializer.Deserialize<CeviriYaniti>(json);
+
+            return yanit?.Veri?.CevrilenMetin ?? "";
         }
     }
 }

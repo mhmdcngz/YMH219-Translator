@@ -36,16 +36,41 @@ namespace YMH219_Translator
 
         private async void btnCevir_Click(object sender, EventArgs e)
         {
+            string metin = txtKaynak.Text.Trim();
             Dil kaynakDil = (Dil)cmbKaynak.SelectedItem!;
             Dil hedefDil = (Dil)cmbHedef.SelectedItem!;
 
+            if(metin == "")
+            {
+                MessageBox.Show("Lütfen çevrilecek metni yazın.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtKaynak.Focus();
+                return;
+            }
+
+            if (kaynakDil.Kod == hedefDil.Kod)
+            {
+                MessageBox.Show("Kaynak ve hedef dil aynı olamaz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             btnCevir.Enabled = false;
-            lblDurum.Text = "Çevriliyor";
+            lblDurum.Text = "Çevriliyor...";
+            txtSonuc.Clear();
 
-            txtSonuc.Text = await _ceviriServisi.CevirAsync(txtKaynak.Text, kaynakDil, hedefDil);
-
-            lblDurum.Text = "Hazır";
-            btnCevir.Enabled = true;
+            try
+            {
+                txtSonuc.Text = await _ceviriServisi.CevirAsync(metin, kaynakDil, hedefDil);
+                lblDurum.Text = "Çeviri tamamlandı";
+            }
+            catch(CeviriHatasi hata)
+            {
+                lblDurum.Text = "Çeviri yapılamadı";
+                MessageBox.Show(hata.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                btnCevir.Enabled = true;
+            }
         }
     }
 }

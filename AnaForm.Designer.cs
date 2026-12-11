@@ -88,6 +88,7 @@
             // txtKaynak
             // 
             txtKaynak.Location = new Point(20, 80);
+            txtKaynak.MaxLength = 500;
             txtKaynak.Multiline = true;
             txtKaynak.Name = "txtKaynak";
             txtKaynak.ScrollBars = ScrollBars.Vertical;

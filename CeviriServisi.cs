@@ -30,7 +30,7 @@ namespace YMH219_Translator
             }
             catch (HttpRequestException hata) when (hata.StatusCode != null)
             {
-                throw new CeviriHatasi($"Çeviri servisi hata döndürdü (kod: {(int)hata.StatusCode}). Daha sonra tekrar deneyin");
+                throw new CeviriHatasi($"Çeviri servisi hata döndürdü (kod: {(int)hata.StatusCode}). Daha sonra tekrar deneyin.");
             }
             catch (HttpRequestException)
             {

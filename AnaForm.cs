@@ -54,6 +54,7 @@ namespace YMH219_Translator
             }
 
             btnCevir.Enabled = false;
+            btnDegistir.Enabled = false;
             lblDurum.Text = "Çevriliyor...";
             txtSonuc.Clear();
 
@@ -70,6 +71,7 @@ namespace YMH219_Translator
             finally
             {
                 btnCevir.Enabled = true;
+                btnDegistir.Enabled = true;
             }
         }
     }
